@@ -1,47 +1,53 @@
-# PhysicsLab AR — Қазақ тіліндегі Физика Білім Беру Қосымшасы
+# ОқуMonitor / УчёбаMonitor
 
-Dark sci-fi эстетикасындағы Flutter қосымшасы. Қазақстан орта мектеп оқушыларына арналған.
+Мобильное Flutter-приложение для **родителей**, которые следят за учёбой и успеваемостью ребёнка.
 
-## Мүмкіндіктер
+Приложение помогает вести оценки, домашние задания и получать советы от ИИ-помощника — всё в одном месте на телефоне.
 
-- 🔐 Email/пароль арқылы тіркелу және кіру
-- 📚 4 интерактивті сабақ (Маятник, Омның заңы, Жарық шағылысуы, Еркін құлау)
-- 🔬 4 физика симуляциясы (CustomPainter анимациялары)
-- 🧪 4 тест, әрқайсысы 5 сұрақтан тұрады
-- 🤖 AI Көмекші (GPT-4o mini, қазақ тілінде)
-- 💾 Үлгерімді сақтау (SharedPreferences)
+## Возможности
 
-## Орнату
+- **Регистрация и вход** — email и пароль с локальным хранением аккаунта
+- **Обзор** — имя ребёнка, школа, класс, средняя оценка, невыполненные задания
+- **Оценки** — добавление и просмотр оценок по предметам с датами
+- **Домашние задания** — список задач, сроки, отметка о выполнении
+- **ИИ-помощник** — чат в стиле ChatGPT с быстрыми вопросами для родителей
+- **Профиль** — данные родителя и ребёнка, смена языка, выход из аккаунта
+- **Два языка** — казахский и русский
 
-### 1. Пакеттерді орнату
+## Экраны
+
+| Раздел | Описание |
+|--------|----------|
+| Главная | Сводка: ребёнок, средний балл, последняя оценка, невыполненные задания |
+| Оценки | Список оценок и добавление новых |
+| Домашка | Управление домашними заданиями |
+| ИИ-көмекші | Чат с ИИ: советы по мотивации, подготовке к экзаменам и помощи с уроками |
+| Профиль | Настройки профиля и языка |
+
+## Установка и запуск
+
+### 1. Зависимости
 
 ```bash
 flutter pub get
 ```
 
-### 2. OpenAI API кілтін орнату
+### 2. OpenAI API-ключ (для ИИ-помощника)
 
-`lib/services/ai_service.dart` файлын ашыңыз:
+Откройте `lib/data/services/openai_service.dart` и укажите свой API-ключ OpenAI.
 
-```dart
-// TODO: Replace with your actual OpenAI API key before production
-static const String _apiKey = 'YOUR_OPENAI_API_KEY';
-```
+Ключ можно получить на [platform.openai.com/api-keys](https://platform.openai.com/api-keys).
 
-`YOUR_OPENAI_API_KEY` орнына нақты API кілтіңізді қойыңыз:
-```dart
-static const String _apiKey = 'sk-proj-...';
-```
+> ИИ-помощник работает только при наличии интернета.
 
-API кілтін алу: https://platform.openai.com/api-keys
-
-### 3. Қосымшаны іске қосу
+### 3. Запуск
 
 ```bash
 flutter run
 ```
 
-Нақты платформа үшін:
+Для конкретной платформы:
+
 ```bash
 flutter run -d android
 flutter run -d ios
@@ -49,60 +55,67 @@ flutter run -d windows
 flutter run -d chrome
 ```
 
-## Жобаның құрылымы
+### 4. Сборка APK
+
+```bash
+flutter build apk --release
+```
+
+Готовый файл: `build/app/outputs/flutter-apk/app-release.apk`
+
+## Структура проекта
 
 ```
 lib/
-├── main.dart                    # Қосымшаның кіру нүктесі
+├── main.dart                              # Точка входа
 ├── theme/
-│   └── app_theme.dart           # Dark sci-fi тема
-├── services/
-│   ├── auth_service.dart        # Тіркелу/кіру (SharedPreferences)
-│   ├── storage_service.dart     # Үлгерім/тест нәтижелерін сақтау
-│   └── ai_service.dart          # OpenAI API интеграциясы
+│   └── app_theme.dart                     # Тёмная тема Material Design
+├── core/
+│   ├── database/
+│   │   └── database_helper.dart           # SQLite
+│   ├── l10n/
+│   │   └── app_strings.dart               # Локализация (kk / ru)
+│   └── utils/
+│       └── password_hasher.dart           # Хэширование паролей
 ├── data/
-│   ├── lessons_data.dart        # Сабақ мазмұны (қазақ тілінде)
-│   └── quiz_data.dart           # Тест сұрақтары
-├── widgets/
-│   ├── glass_card.dart          # Glassmorphism карточка виджеті
-│   └── animated_background.dart # Анимациялы фон
-└── screens/
-    ├── splash_screen.dart
-    ├── main_screen.dart
-    ├── auth/
-    │   ├── login_screen.dart
-    │   └── register_screen.dart
-    ├── home/
-    │   └── home_screen.dart
-    ├── lessons/
-    │   ├── lessons_screen.dart
-    │   └── lesson_detail_screen.dart
-    ├── labs/
-    │   ├── labs_screen.dart
-    │   ├── lab_pendulum_screen.dart
-    │   ├── lab_ohm_screen.dart
-    │   ├── lab_light_screen.dart
-    │   └── lab_freefall_screen.dart
-    ├── practice/
-    │   ├── practice_screen.dart
-    │   └── quiz_screen.dart
-    └── ai/
-        └── ai_screen.dart
+│   ├── models/                            # User, Student, Grade, Homework, ChatMessage
+│   ├── repositories/                      # Auth, Student, Grade, Homework
+│   └── services/
+│       └── openai_service.dart            # OpenAI API
+└── presentation/
+    ├── providers/                         # State management (Provider)
+    ├── widgets/                           # Общие UI-компоненты
+    └── screens/
+        ├── splash_screen.dart
+        ├── main_screen.dart               # Нижняя навигация
+        ├── auth/                          # Вход и регистрация
+        ├── home/                          # Обзор
+        ├── grades/                        # Оценки
+        ├── homework/                      # Домашние задания
+        ├── ai_assistant/                  # ИИ-помощник
+        └── profile/                       # Профиль
 ```
 
-## Техникалық ақпарат
+## Технологии
 
-| Технология | Мақсаты |
-|---|---|
-| Flutter 3.x / Dart 3.x | Cross-platform фреймворк |
-| `flutter_animate` | Экран анимациялары |
-| `google_fonts` | Rajdhani + Inter қаріптері |
-| `shared_preferences` | Локалды деректер сақтау |
-| `http` | OpenAI API сұраулары |
-| `crypto` | SHA-256 пароль хэштеу |
+| Технология | Назначение |
+|------------|------------|
+| Flutter 3.x / Dart 3.x | Кроссплатформенный UI |
+| Provider | Управление состоянием |
+| sqflite | Локальная база данных |
+| shared_preferences | Настройки (язык и др.) |
+| google_fonts | Шрифты Rajdhani + Inter |
+| flutter_animate | Анимации |
+| http | Запросы к OpenAI API |
+| crypto | SHA-256 для паролей |
+| intl | Форматирование дат |
 
-## Ескертулер
+## Примечания
 
-- Auth деректері локалды (SharedPreferences) сақталады. Production үшін Firebase Auth немесе нақты backend қолданыңыз.
-- OpenAI API кілтін `.gitignore` арқылы жасырыңыз немесе environment variable ретінде сақтаңыз.
-- AI функциясы жұмыс істеуі үшін интернет байланысы қажет.
+- Данные хранятся **локально** на устройстве (SQLite + SharedPreferences). Для продакшена потребуется облачный backend или Firebase.
+- Папки `build/` и `.dart_tool/` не нужно коммитить в Git — они уже указаны в `.gitignore`.
+- Не публикуйте API-ключ OpenAI в открытый репозиторий.
+
+## Лицензия
+
+Приватный проект. Все права защищены.
